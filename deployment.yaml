@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: flask-app
-          image: ajmal002/task22-app:ba3503d
+          image: ajmal002/task22-app:0834ccc
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5000
