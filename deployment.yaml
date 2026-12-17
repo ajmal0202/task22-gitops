@@ -1,0 +1,44 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: task22-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: task22-app
+  template:
+    metadata:
+      labels:
+        app: task22-app
+    spec:
+      containers:
+        - name: flask-app
+          image: ajmal002/task22-app:ba3503d
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 15
+
